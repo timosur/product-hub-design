@@ -1,0 +1,42 @@
+{
+  "colors": {
+    "primary": "cyan",
+    "secondary": "amber",
+    "neutral": "zinc"
+  },
+  "typography": {
+    "heading": "Space Grotesk",
+    "body": "Space Grotesk",
+    "mono": "Fira Code"
+  },
+  "personality": {
+    "adjectives": [
+      "technical",
+      "futuristic",
+      "precise",
+      "sharp",
+      "efficient"
+    ],
+    "mood": "A command center for software products — clean, data-rich, and unmistakably developer-oriented"
+  },
+  "voice": {
+    "tone": "Direct and technical",
+    "characteristics": [
+      "concise",
+      "jargon-friendly",
+      "action-oriented"
+    ],
+    "writingStyle": "Short, imperative labels. No fluff. Prefer verbs over nouns in UI actions."
+  },
+  "uiStyle": {
+    "borderRadius": "rounded-none",
+    "shadows": "subtle",
+    "density": "comfortable"
+  },
+  "logo": {
+    "primaryFile": null,
+    "usageNotes": null
+  },
+  "resources": [],
+  "generatedAt": "2026-03-19T00:00:00Z"
+}

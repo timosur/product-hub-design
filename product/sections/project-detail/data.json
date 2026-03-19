@@ -1,0 +1,324 @@
+{
+  "_meta": {
+    "models": {
+      "project": "The current project being viewed. Provides context like name and prefix for ticket IDs.",
+      "prd": "The product requirements document for this project, stored as markdown. Displayed in a collapsible panel.",
+      "tickets": "Work items on the Kanban board. Each has a type (Feature or Bug), a status (Kanban lane), and can be assigned to a developer.",
+      "plans": "Implementation plans linked 1:1 to tickets. Contain markdown with phased task checklists.",
+      "developers": "People or AI agents who can be assigned to tickets. Includes the human user and various coding agents.",
+      "activityEntries": "Log records tracking changes to tickets. Shown in the Activity tab of the ticket detail modal."
+    },
+    "relationships": [
+      "Each Ticket belongs to the current Project and gets an ID based on the project prefix",
+      "Each Ticket can be assigned to one Developer",
+      "Each Ticket may have one Plan (implementation checklist)",
+      "ActivityEntries are scoped to a specific Ticket and record who did what"
+    ]
+  },
+  "project": {
+    "id": "proj-001",
+    "name": "BudgetWise",
+    "prefix": "BW"
+  },
+  "prd": {
+    "content": "# BudgetWise — Product Requirements\n\n## Vision\nBudgetWise is a personal finance tracker that helps users understand where their money goes. It combines automatic transaction categorization with simple budgeting tools so you can set spending goals and actually stick to them.\n\n## Target Users\nSolo users managing personal finances. Not for teams or businesses.\n\n## Core Features\n- **Transaction Import** — Connect bank accounts or import CSV statements\n- **Auto-Categorization** — ML-powered tagging of transactions (groceries, dining, transport, etc.)\n- **Budget Goals** — Set monthly spending limits per category with progress bars\n- **Insights Dashboard** — Monthly summaries, category breakdowns, trend charts\n- **Recurring Detection** — Automatically flag subscriptions and recurring charges\n\n## Non-Goals\n- Investment tracking\n- Multi-currency support (v1)\n- Shared household budgets\n\n## Success Metrics\n- User can import and categorize 100 transactions in under 2 minutes\n- Budget goal adherence visible within 3 clicks from the dashboard"
+  },
+  "developers": [
+    {
+      "id": "dev-001",
+      "name": "Alex Morgan",
+      "role": "Human",
+      "avatarUrl": null
+    },
+    {
+      "id": "dev-002",
+      "name": "Requirements Agent",
+      "role": "Requirements",
+      "avatarUrl": null
+    },
+    {
+      "id": "dev-003",
+      "name": "Architect Agent",
+      "role": "Architect",
+      "avatarUrl": null
+    },
+    {
+      "id": "dev-004",
+      "name": "Frontend Agent",
+      "role": "Frontend",
+      "avatarUrl": null
+    },
+    {
+      "id": "dev-005",
+      "name": "Backend Agent",
+      "role": "Backend",
+      "avatarUrl": null
+    },
+    {
+      "id": "dev-006",
+      "name": "QA Agent",
+      "role": "QA",
+      "avatarUrl": null
+    }
+  ],
+  "tickets": [
+    {
+      "id": "BW-1",
+      "title": "Transaction import from CSV",
+      "type": "Feature",
+      "status": "Deployed",
+      "assigneeId": "dev-004",
+      "content": "## Description\nAllow users to upload CSV files exported from their bank. Parse common formats (date, description, amount) and create transaction records.\n\n## Acceptance Criteria\n- [ ] Upload accepts .csv files up to 5MB\n- [ ] Parser handles at least 3 common bank CSV formats\n- [ ] Duplicate detection by date + amount + description\n- [ ] Preview step before confirming import",
+      "createdAt": "2025-11-10T09:00:00Z",
+      "updatedAt": "2026-01-15T16:30:00Z"
+    },
+    {
+      "id": "BW-2",
+      "title": "Auto-categorization engine",
+      "type": "Feature",
+      "status": "Done",
+      "assigneeId": "dev-005",
+      "content": "## Description\nBuild an ML-powered categorization system that tags transactions based on merchant name and description patterns.\n\n## Acceptance Criteria\n- [ ] Categorize transactions into 12 default categories\n- [ ] >85% accuracy on common merchants\n- [ ] User can override and the system learns from corrections\n- [ ] Batch categorization for imported transactions",
+      "createdAt": "2025-11-12T10:00:00Z",
+      "updatedAt": "2026-03-10T11:20:00Z"
+    },
+    {
+      "id": "BW-3",
+      "title": "Budget goals per category",
+      "type": "Feature",
+      "status": "In Review",
+      "assigneeId": "dev-004",
+      "content": "## Description\nLet users set monthly spending limits for each transaction category. Show progress bars and alerts when approaching or exceeding limits.\n\n## Acceptance Criteria\n- [ ] Set budget amount per category per month\n- [ ] Progress bar showing spent vs. budget\n- [ ] Warning at 80% threshold\n- [ ] Alert when budget exceeded",
+      "createdAt": "2025-12-01T14:00:00Z",
+      "updatedAt": "2026-03-17T09:15:00Z"
+    },
+    {
+      "id": "BW-4",
+      "title": "Insights dashboard",
+      "type": "Feature",
+      "status": "In Progress",
+      "assigneeId": "dev-004",
+      "content": "## Description\nA dashboard view with monthly spending summaries, category breakdowns as charts, and month-over-month trend lines.\n\n## Acceptance Criteria\n- [ ] Monthly total spending card\n- [ ] Category breakdown pie/donut chart\n- [ ] 6-month trend line chart\n- [ ] Top 5 merchants list",
+      "createdAt": "2026-01-08T11:00:00Z",
+      "updatedAt": "2026-03-18T14:00:00Z"
+    },
+    {
+      "id": "BW-5",
+      "title": "Recurring transaction detection",
+      "type": "Feature",
+      "status": "Ready",
+      "assigneeId": "dev-005",
+      "content": "## Description\nAutomatically identify subscriptions and recurring charges by analyzing transaction patterns (same merchant, similar amount, regular interval).\n\n## Acceptance Criteria\n- [ ] Detect monthly recurring patterns\n- [ ] List all detected subscriptions with next expected date\n- [ ] Allow user to confirm or dismiss detections\n- [ ] Show total monthly recurring spend",
+      "createdAt": "2026-02-05T16:00:00Z",
+      "updatedAt": "2026-03-12T10:30:00Z"
+    },
+    {
+      "id": "BW-6",
+      "title": "Bank connection via Plaid",
+      "type": "Feature",
+      "status": "Open",
+      "assigneeId": null,
+      "content": "## Description\nIntegrate Plaid to allow users to connect their bank accounts directly for automatic transaction syncing.\n\n## Acceptance Criteria\n- [ ] Plaid Link integration for account connection\n- [ ] Sync transactions on a daily schedule\n- [ ] Handle connection errors gracefully\n- [ ] Support disconnecting accounts",
+      "createdAt": "2026-02-20T09:00:00Z",
+      "updatedAt": "2026-02-20T09:00:00Z"
+    },
+    {
+      "id": "BW-7",
+      "title": "CSV parser fails on negative amounts",
+      "type": "Bug",
+      "status": "In Progress",
+      "assigneeId": "dev-005",
+      "content": "## Bug Report\nWhen importing CSV files from Chase bank, negative amounts (refunds/credits) are parsed as positive, inflating spending totals.\n\n## Steps to Reproduce\n1. Export CSV from Chase Online Banking\n2. Import into BudgetWise\n3. Check a known refund transaction\n\n## Expected\nRefund shows as negative amount.\n\n## Actual\nRefund shows as positive, counted toward spending.",
+      "createdAt": "2026-03-05T15:00:00Z",
+      "updatedAt": "2026-03-16T08:45:00Z"
+    },
+    {
+      "id": "BW-8",
+      "title": "Category chart overlaps on mobile",
+      "type": "Bug",
+      "status": "Open",
+      "assigneeId": null,
+      "content": "## Bug Report\nThe category breakdown chart on the insights dashboard overlaps with the spending summary card on screens narrower than 375px.\n\n## Steps to Reproduce\n1. Open insights dashboard on iPhone SE\n2. Scroll to category breakdown\n\n## Expected\nChart fits within viewport, no overlap.\n\n## Actual\nChart overflows and overlaps the card above it.",
+      "createdAt": "2026-03-14T12:00:00Z",
+      "updatedAt": "2026-03-14T12:00:00Z"
+    },
+    {
+      "id": "BW-9",
+      "title": "Export spending report as PDF",
+      "type": "Feature",
+      "status": "Open",
+      "assigneeId": null,
+      "content": "## Description\nAllow users to generate and download a PDF report of their monthly spending, including charts and category breakdowns.\n\n## Acceptance Criteria\n- [ ] Generate PDF for any past month\n- [ ] Include spending summary, category breakdown, and top merchants\n- [ ] Clean, printable layout\n- [ ] Download button on insights dashboard",
+      "createdAt": "2026-03-18T10:00:00Z",
+      "updatedAt": "2026-03-18T10:00:00Z"
+    }
+  ],
+  "plans": [
+    {
+      "id": "BW-1",
+      "ticketId": "BW-1",
+      "name": "CSV Import Implementation",
+      "content": "> Status: Complete\n\n## Phase 1: File Upload\n- [x] Create upload component with drag-and-drop\n- [x] Validate file type and size (max 5MB)\n- [x] **Checkpoint:** Upload working in dev\n\n## Phase 2: CSV Parsing\n- [x] Build parser for Chase CSV format\n- [x] Build parser for Bank of America CSV format\n- [x] Build parser for generic CSV (date/description/amount columns)\n- [x] **Checkpoint:** All 3 formats parsing correctly\n\n## Phase 3: Duplicate Detection & Preview\n- [x] Implement duplicate check by date + amount + description hash\n- [x] Build preview table showing parsed transactions\n- [x] Add confirm/cancel actions\n- [x] **Checkpoint:** Full import flow working end-to-end"
+    },
+    {
+      "id": "BW-4",
+      "ticketId": "BW-4",
+      "name": "Insights Dashboard Implementation",
+      "content": "> Status: In Progress\n\n## Phase 1: Data Aggregation\n- [x] Monthly spending total query\n- [x] Category breakdown aggregation\n- [ ] 6-month trend data pipeline\n- [ ] **Checkpoint:** All data queries returning correct results\n\n## Phase 2: Chart Components\n- [x] Spending summary card component\n- [ ] Donut chart for categories\n- [ ] Line chart for trends\n- [ ] **Checkpoint:** Charts rendering with real data\n\n## Phase 3: Dashboard Layout\n- [ ] Responsive grid layout\n- [ ] Top merchants list\n- [ ] Month selector\n- [ ] **Checkpoint:** Dashboard fully interactive"
+    },
+    {
+      "id": "BW-3",
+      "ticketId": "BW-3",
+      "name": "Budget Goals Implementation",
+      "content": "> Status: In Progress\n\n## Phase 1: Goal CRUD\n- [x] Create budget goal per category per month\n- [x] Edit and delete goals\n- [x] **Checkpoint:** Goals persisting correctly\n\n## Phase 2: Progress Tracking\n- [x] Calculate spent vs. budget from transactions\n- [x] Progress bar component\n- [x] 80% warning threshold styling\n- [x] Exceeded budget alert\n- [x] **Checkpoint:** Visual indicators all working\n\n## Phase 3: Integration\n- [x] Budget summary on insights dashboard\n- [ ] Monthly rollover option\n- [ ] **Checkpoint:** Budget goals fully integrated"
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "act-001",
+      "ticketId": "BW-4",
+      "action": "status_changed",
+      "description": "Status changed from Ready to In Progress",
+      "performedBy": "dev-001",
+      "createdAt": "2026-03-12T09:00:00Z"
+    },
+    {
+      "id": "act-002",
+      "ticketId": "BW-4",
+      "action": "assigned",
+      "description": "Assigned to Frontend Agent",
+      "performedBy": "dev-001",
+      "createdAt": "2026-03-12T09:01:00Z"
+    },
+    {
+      "id": "act-003",
+      "ticketId": "BW-4",
+      "action": "plan_updated",
+      "description": "Completed Phase 1: Data Aggregation tasks",
+      "performedBy": "dev-005",
+      "createdAt": "2026-03-15T14:30:00Z"
+    },
+    {
+      "id": "act-004",
+      "ticketId": "BW-3",
+      "action": "status_changed",
+      "description": "Status changed from In Progress to In Review",
+      "performedBy": "dev-004",
+      "createdAt": "2026-03-17T09:15:00Z"
+    },
+    {
+      "id": "act-005",
+      "ticketId": "BW-3",
+      "action": "plan_updated",
+      "description": "Completed Phase 2: Progress Tracking checkpoint",
+      "performedBy": "dev-004",
+      "createdAt": "2026-03-16T16:00:00Z"
+    },
+    {
+      "id": "act-006",
+      "ticketId": "BW-7",
+      "action": "created",
+      "description": "Bug reported: CSV parser fails on negative amounts",
+      "performedBy": "dev-006",
+      "createdAt": "2026-03-05T15:00:00Z"
+    },
+    {
+      "id": "act-007",
+      "ticketId": "BW-7",
+      "action": "assigned",
+      "description": "Assigned to Backend Agent",
+      "performedBy": "dev-001",
+      "createdAt": "2026-03-06T10:00:00Z"
+    },
+    {
+      "id": "act-008",
+      "ticketId": "BW-7",
+      "action": "status_changed",
+      "description": "Status changed from Open to In Progress",
+      "performedBy": "dev-005",
+      "createdAt": "2026-03-06T10:05:00Z"
+    },
+    {
+      "id": "act-009",
+      "ticketId": "BW-2",
+      "action": "status_changed",
+      "description": "Status changed from In Review to Done",
+      "performedBy": "dev-001",
+      "createdAt": "2026-03-10T11:20:00Z"
+    },
+    {
+      "id": "act-010",
+      "ticketId": "BW-1",
+      "action": "status_changed",
+      "description": "Status changed from Done to Deployed",
+      "performedBy": "dev-001",
+      "createdAt": "2026-01-15T16:30:00Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "cmt-001",
+      "ticketId": "BW-4",
+      "authorId": "dev-004",
+      "content": "Phase 1 data aggregation is done. Starting on the chart components now. I'll be using recharts for the donut and line charts — let me know if you have a preference for a different library.",
+      "type": "status_update",
+      "createdAt": "2026-03-15T15:00:00Z"
+    },
+    {
+      "id": "cmt-002",
+      "ticketId": "BW-4",
+      "authorId": "dev-001",
+      "content": "Recharts is fine. Make sure the donut chart has a center label showing the total amount. Also keep the color scheme consistent with the budget goals section.",
+      "type": "message",
+      "createdAt": "2026-03-15T15:12:00Z"
+    },
+    {
+      "id": "cmt-003",
+      "ticketId": "BW-4",
+      "authorId": "dev-004",
+      "content": "Got it — center label + matching color scheme. I'll pull the category colors from the same palette.",
+      "type": "message",
+      "createdAt": "2026-03-15T15:20:00Z"
+    },
+    {
+      "id": "cmt-004",
+      "ticketId": "BW-7",
+      "authorId": "dev-005",
+      "content": "Investigated the Chase CSV issue. The problem is that their format uses parentheses for negative amounts (e.g. \"(25.00)\") instead of a minus sign. I can either:\n\n1. Add parentheses detection to the existing parser\n2. Create a dedicated Chase CSV profile\n\nWhich approach do you prefer?",
+      "type": "decision_request",
+      "createdAt": "2026-03-16T09:00:00Z"
+    },
+    {
+      "id": "cmt-005",
+      "ticketId": "BW-7",
+      "authorId": "dev-001",
+      "content": "Go with option 1 — add parentheses detection to the existing parser. It's a common enough pattern that other banks might use it too.",
+      "type": "message",
+      "createdAt": "2026-03-16T09:30:00Z"
+    },
+    {
+      "id": "cmt-006",
+      "ticketId": "BW-7",
+      "authorId": "dev-005",
+      "content": "Makes sense. I've pushed the fix to handle parenthesized negative amounts. The parser now correctly identifies (25.00) as -25.00. Running the full test suite now.",
+      "type": "status_update",
+      "createdAt": "2026-03-16T10:45:00Z"
+    },
+    {
+      "id": "cmt-007",
+      "ticketId": "BW-3",
+      "authorId": "dev-004",
+      "content": "Budget goals UI is ready for review. All progress bars, warnings at 80%, and exceeded alerts are working. One question: should the monthly rollover feature be part of this ticket or a separate one?",
+      "type": "decision_request",
+      "createdAt": "2026-03-17T08:00:00Z"
+    },
+    {
+      "id": "cmt-008",
+      "ticketId": "BW-3",
+      "authorId": "dev-001",
+      "content": "Let's keep rollover as a separate ticket. This one is scoped enough already. Moving to In Review.",
+      "type": "message",
+      "createdAt": "2026-03-17T09:10:00Z"
+    }
+  ]
+}

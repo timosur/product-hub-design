@@ -1,0 +1,114 @@
+{
+  "_meta": {
+    "models": {
+      "apiKeys": "Each API key is a bearer token used by REST or MCP clients to authenticate against a specific project. Keys are shown masked after creation and can be revoked but not edited.",
+      "activityEntries": "Each activity entry is a log record of something that changed — who did it, what they did, and when. Entries are read-only and sorted newest-first."
+    },
+    "relationships": [
+      "Each ApiKey is scoped to one Project (shown via projectName)",
+      "Each ActivityEntry records an action performed by a human user or AI agent"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-001",
+      "name": "BudgetWise"
+    },
+    {
+      "id": "proj-002",
+      "name": "DevNotes"
+    },
+    {
+      "id": "proj-003",
+      "name": "HomeLab Ops"
+    }
+  ],
+  "apiKeys": [
+    {
+      "id": "key-001",
+      "name": "CI Pipeline",
+      "maskedKey": "ph_****…f7a2",
+      "projectName": "BudgetWise",
+      "createdAt": "2025-11-03T09:15:00Z",
+      "lastUsedAt": "2026-03-18T14:32:00Z",
+      "status": "active"
+    },
+    {
+      "id": "key-002",
+      "name": "Copilot MCP Access",
+      "maskedKey": "ph_****…b1c9",
+      "projectName": "BudgetWise",
+      "createdAt": "2026-01-12T11:00:00Z",
+      "lastUsedAt": "2026-03-19T08:47:00Z",
+      "status": "active"
+    },
+    {
+      "id": "key-003",
+      "name": "Staging Environment",
+      "maskedKey": "ph_****…4e8d",
+      "projectName": "DevNotes",
+      "createdAt": "2025-09-20T16:45:00Z",
+      "lastUsedAt": "2026-02-01T22:10:00Z",
+      "status": "revoked"
+    },
+    {
+      "id": "key-004",
+      "name": "Local Development",
+      "maskedKey": "ph_****…92a0",
+      "projectName": "HomeLab Ops",
+      "createdAt": "2026-03-05T13:20:00Z",
+      "lastUsedAt": null,
+      "status": "active"
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "act-001",
+      "timestamp": "2026-03-19T08:47:00Z",
+      "actor": "Copilot Agent",
+      "action": "Updated implementation plan for BW-7"
+    },
+    {
+      "id": "act-002",
+      "timestamp": "2026-03-18T17:05:00Z",
+      "actor": "Alex Morgan",
+      "action": "Moved ticket BW-12 to In Review"
+    },
+    {
+      "id": "act-003",
+      "timestamp": "2026-03-18T14:32:00Z",
+      "actor": "Alex Morgan",
+      "action": "Created feature BW-14"
+    },
+    {
+      "id": "act-004",
+      "timestamp": "2026-03-17T10:20:00Z",
+      "actor": "QA Agent",
+      "action": "Moved ticket BW-9 to Done"
+    },
+    {
+      "id": "act-005",
+      "timestamp": "2026-03-16T09:00:00Z",
+      "actor": "Alex Morgan",
+      "action": "Revoked API key \"Old CI Token\""
+    },
+    {
+      "id": "act-006",
+      "timestamp": "2026-03-15T15:30:00Z",
+      "actor": "Copilot Agent",
+      "action": "Replaced PRD for DevNotes"
+    },
+    {
+      "id": "act-007",
+      "timestamp": "2026-03-14T11:45:00Z",
+      "actor": "Alex Morgan",
+      "action": "Created API key \"Local Development\""
+    },
+    {
+      "id": "act-008",
+      "timestamp": "2026-03-12T08:10:00Z",
+      "actor": "Architect Agent",
+      "action": "Created implementation plan for DN-3"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "_meta": {
+    "models": {
+      "projects": "Each project is an isolated container for one software product's specs, tickets, and plans. Displayed as a card on the dashboard."
+    },
+    "relationships": [
+      "Each Project has a featureCount and bugCount summarizing its tickets",
+      "Projects are independent — no relationships between them on this view"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-001",
+      "name": "BudgetWise",
+      "prefix": "BW",
+      "featureCount": 12,
+      "bugCount": 3,
+      "createdAt": "2025-11-04T09:30:00Z",
+      "updatedAt": "2026-03-18T14:22:00Z"
+    },
+    {
+      "id": "proj-002",
+      "name": "DevNotes",
+      "prefix": "DN",
+      "featureCount": 8,
+      "bugCount": 1,
+      "createdAt": "2026-01-15T11:00:00Z",
+      "updatedAt": "2026-03-17T09:45:00Z"
+    },
+    {
+      "id": "proj-003",
+      "name": "HomeLab Ops",
+      "prefix": "HL",
+      "featureCount": 5,
+      "bugCount": 0,
+      "createdAt": "2026-02-20T16:10:00Z",
+      "updatedAt": "2026-03-15T20:33:00Z"
+    },
+    {
+      "id": "proj-004",
+      "name": "Greenfield",
+      "prefix": "GF",
+      "featureCount": 0,
+      "bugCount": 0,
+      "createdAt": "2026-03-19T08:00:00Z",
+      "updatedAt": "2026-03-19T08:00:00Z"
+    },
+    {
+      "id": "proj-005",
+      "name": "Marketplace Platform",
+      "prefix": "MP",
+      "featureCount": 27,
+      "bugCount": 9,
+      "createdAt": "2025-08-12T13:45:00Z",
+      "updatedAt": "2026-03-19T11:05:00Z"
+    }
+  ]
+}
